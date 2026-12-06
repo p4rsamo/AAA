@@ -1,0 +1,17 @@
+name: Build Animated Nickname
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show build environment
+        run: |
+          Write-Host "Windows runner is ready"
+          Write-Host "Next step: add the TS3 plugin source and SDK"
+        shell: pwsh
