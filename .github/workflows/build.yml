@@ -1,30 +1,33 @@
-name: Prepare TeamSpeak Plugin Build
+name: Build Animated Nickname
 
 on:
   workflow_dispatch:
 
 jobs:
-  prepare:
+  build:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout my repository
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Download official TeamSpeak SDK
+      - name: Checkout official SDK
         uses: actions/checkout@v4
         with:
           repository: teamspeak/ts3client-pluginsdk
           path: ts3client-pluginsdk
 
-      - name: Verify SDK files
-        shell: pwsh
-        run: |
-          Write-Host "Checking official TeamSpeak SDK..."
-          if (!(Test-Path "ts3client-pluginsdk/src/plugin.c")) {
-            throw "SDK plugin.c was not found"
-          }
-          if (!(Test-Path "ts3client-pluginsdk/Makefile")) {
-            throw "SDK Makefile was not found"
-          }
-          Write-Host "Official SDK files found."
+      - name: Setup CMake
+        uses: lukka/get-cmake@latest
+
+      - name: Configure
+        run: cmake -S . -B build -A Win32
+
+      - name: Compile DLL
+        run: cmake --build build --config Release
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Animated-Nickname-DLL
+          path: build/Release/animated_nickname.dll
