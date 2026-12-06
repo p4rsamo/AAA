@@ -8,6 +8,7 @@ add_library(AnimatedNickname SHARED
 )
 
 target_include_directories(AnimatedNickname PRIVATE
+    src
     ts3client-pluginsdk/include
 )
 
