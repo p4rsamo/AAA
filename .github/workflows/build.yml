@@ -1,17 +1,30 @@
-name: Build Animated Nickname
+name: Prepare TeamSpeak Plugin Build
 
 on:
   workflow_dispatch:
 
 jobs:
-  build:
+  prepare:
     runs-on: windows-latest
+
     steps:
-      - name: Checkout repository
+      - name: Checkout my repository
         uses: actions/checkout@v4
 
-      - name: Show build environment
-        run: |
-          Write-Host "Windows runner is ready"
-          Write-Host "Next step: add the TS3 plugin source and SDK"
+      - name: Download official TeamSpeak SDK
+        uses: actions/checkout@v4
+        with:
+          repository: teamspeak/ts3client-pluginsdk
+          path: ts3client-pluginsdk
+
+      - name: Verify SDK files
         shell: pwsh
+        run: |
+          Write-Host "Checking official TeamSpeak SDK..."
+          if (!(Test-Path "ts3client-pluginsdk/src/plugin.c")) {
+            throw "SDK plugin.c was not found"
+          }
+          if (!(Test-Path "ts3client-pluginsdk/Makefile")) {
+            throw "SDK Makefile was not found"
+          }
+          Write-Host "Official SDK files found."
