@@ -17,13 +17,10 @@ jobs:
           repository: teamspeak/ts3client-pluginsdk
           path: ts3client-pluginsdk
 
-      - name: Setup CMake
-        uses: lukka/get-cmake@latest
-
-      - name: Configure
+      - name: Configure CMake
         run: cmake -S . -B build -A Win32
 
-      - name: Compile DLL
+      - name: Build DLL
         run: cmake --build build --config Release
 
       - name: Upload DLL
