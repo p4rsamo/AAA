@@ -4,7 +4,7 @@ project(AnimatedNickname C)
 set(CMAKE_C_STANDARD 99)
 
 add_library(AnimatedNickname SHARED
-    ts3client-pluginsdk/src/plugin.c
+    src/plugin.c
 )
 
 target_include_directories(AnimatedNickname PRIVATE
